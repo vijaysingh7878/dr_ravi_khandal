@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactPopup from "@/components/ContactPopup";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import MobileBottomTabBar from "@/components/MobileBottomTabBar";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -42,6 +43,7 @@ export default function RootLayout({
         <Footer />
         <ContactPopup />
         <WhatsAppButton />
+        <MobileBottomTabBar />
       </body>
     </html>
   );

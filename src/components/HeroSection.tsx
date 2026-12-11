@@ -59,14 +59,16 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Copy */}
           <div className="lg:col-span-6 space-y-7">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-[#FF8A3D]">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-[8px] sm:text-[10px] font-semibold text-[#FF8A3D]">
               <span className="w-2 h-2 rounded-full bg-[#F25C05] animate-pulse" />
-              {heroContent.badge}
+               <a href="https://share.google/ur0tc7s3f2lqKUVtp" target="_blank" rel="noopener noreferrer">{heroContent.badge}
+              </a>
+              <ArrowRight className="w-3 h-3" />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
-              Take The Fast Lane To{" "}
-              <span className="text-[#F25C05]">1st Page</span> Result
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
+            From Google Searches to Business Success {" "}
+              <span className="text-[#F25C05]">Digital Marketing Services</span> That Make It Happen
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
@@ -74,13 +76,15 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/contact"
+              <a
+                href="https://share.google/ur0tc7s3f2lqKUVtp"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-[#F25C05] hover:bg-[#D94E00] text-white font-semibold px-7 py-3.5 rounded-lg shadow-lg shadow-[#F25C05]/30 transition-all"
               >
                 {heroContent.primaryCta}
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold px-7 py-3.5 rounded-lg transition-all"

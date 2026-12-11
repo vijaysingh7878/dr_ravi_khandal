@@ -5,6 +5,7 @@ import MissionAndCtaSection from "@/components/MissionAndCtaSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import ClientsAndExpertsSection from "@/components/ClientsAndExpertsSection";
 import FaqSection from "@/components/FaqSection";
+import GoogleProfileSection from "@/components/GoogleProfileSection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <ReviewsSection />
       <ClientsAndExpertsSection />
       <FaqSection />
+      <GoogleProfileSection />
       <ContactSection />
     </>
   );

@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
   const whatsappUrl = `https://wa.me/${digitsOnly}?text=${message}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-7">
+    <div className="hidden lg:flex fixed bottom-5 right-5 z-40 flex-col items-end gap-7">
       {/* Phone Call Button */}
       <a
         href={telHref}
@@ -29,13 +29,13 @@ export default function WhatsAppButton() {
         </span>
       </a>
 
-      {/* WhatsApp Button */}
+      {/* WhatsApp Button (desktop only, mobile uses center bottom tab) */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with ${siteConfig.brandName} on WhatsApp`}
-        className="group flex items-center gap-2.5"
+        className="group hidden lg:flex items-center gap-2.5"
       >
         <span className="pointer-events-none hidden sm:inline-flex items-center rounded-full bg-[#0B2241] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
           Chat on WhatsApp

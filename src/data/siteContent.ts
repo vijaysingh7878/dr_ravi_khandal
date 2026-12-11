@@ -15,8 +15,8 @@ export const siteConfig = {
   tagline: "Leading Digital Marketing & Growth Agency",
   logoPath: "/images/rising-india-logo.jpg",
   contact: {
-    address: "S-7, Central Business Plaza, Jaipur, Rajasthan 302021, India",
-    email: "info@risingindia.in",
+    address: "B, Vyas Colony, Vidyadhar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302039",
+    email: "risingindiaofficialmail@gmail.com",
     phone: "+91-89494-60336",
     coursePhone: "+91-89494-60336",
   },
@@ -496,19 +496,19 @@ export const detailedServices: DetailedService[] = [
 ];
 
 export const heroContent = {
-  badge: "360° Digital Marketing Agency",
+  badge: "Digital Marketing Services in Jaipur",
   headline: "Take The Fast Lane To 1st Page Result",
   subheadline:
-    "We bet you don't spend much time on the 2nd page of Google — so why should your website? Partner with Rising India to dominate search, social, and paid growth.",
-  primaryCta: "Consult Our Experts",
-  secondaryCta: "Explore Services",
+    "We Know You Rarely Visit Google's Second Page. So Why Let Your Customers Find Your Business There?",
+  primaryCta: "Our Google Profile",
+  secondaryCta: "Explore Our Services",
 };
 
 export const aboutContent = {
   eyebrow: "About Rising India",
-  title: "Rising India — A Leading Digital Marketing Agency",
+  title: "Take Your Business to New Heights with Rising India's Digital Marketing Services in Jaipur",
   description:
-    "Are you seeking expert digital marketing advice? We are proud to be a results-driven digital marketing company delivering measurable growth for ambitious businesses. Our comprehensive suite of services spans SEO, social media, web development, and performance marketing — built to turn clicks into loyal customers.",
+    "Looking to grow your business online? Rising India is here to help you reach more customers and get better results. We are a trusted digital marketing company in Jaipur, helping local businesses build a strong online presence. Our digital marketing services include SEO, Google Ads, social media marketing, website development, and lead generation. Whether you run a small business or a growing company, we create the right marketing plan to help your business get noticed, attract more customers, and grow online. With Rising India, take your business to the next level!",
   stats: [
     { value: "250+", label: "Successfully Developed Projects" },
     { value: "125+", label: "Unique Ideas Submitted" },
@@ -644,43 +644,53 @@ export const expertsList = [
 
 export const faqItems = [
   {
-    question: "Why should we work with Rising India for digital marketing?",
+    question: "What Are Digital Marketing Services and How Can They Help My Business?",
     answer:
-      "We analyze your business, competitors, and audience first, then implement tailored marketing strategies that meet your goals and deliver measurable results across SEO, social media, paid ads, and web design.",
+      "Digital marketing services help your business reach more people through Google, social media, websites, and online ads. They make it easier for customers to find your products or services online. At Rising India, we help businesses in Jaipur improve their Google rankings, get more website visitors, receive customer enquiries, and grow their business with the right digital marketing plan.",
   },
   {
-    question: "What digital marketing strategies do you offer?",
+    question: "Which Digital Marketing Services Are Best for Small Businesses?",
     answer:
-      "We offer SEO, social media marketing, Google & Meta advertising, content writing, video editing, brand development, and custom web design. Whether you are a startup, local store, or enterprise, we build value-driven solutions.",
+      "The best digital marketing services for small businesses depend on their goals and budget. SEO, Local SEO, Google Business Profile optimization, social media marketing, and Google Ads are some useful options. These services can help local shops, startups, restaurants, clinics, and other businesses reach more customers. At Rising India, we help you choose the right services based on your business needs.",
   },
   {
-    question: "How do you increase business queries?",
+    question: "How Can I Choose the Best Digital Marketing Agency in Jaipur?",
     answer:
-      "Using targeted social media and paid advertisements, we attract high-intent prospects to your business. We then optimize your website and landing pages to maximize form submissions and calls, continuously refining based on analytics.",
+      "Before choosing a digital marketing agency in Jaipur, check its services, past work, customer reviews, and experience. A good agency should understand your business, explain its work clearly, and share regular updates about your campaign. Also, check whether it offers the services you need, such as SEO, Google Ads, social media marketing, and website development. Choose a team that focuses on your business goals rather than making big promises.",
   },
   {
-    question: "Why is Rising India different from other digital marketing firms?",
+    question: "What Is Included in 360° Digital Marketing Services?",
     answer:
-      "Our methods are transparent and easy to understand. We provide regular reports, straightforward communication, and custom strategies tailored to your industry and budget — with zero false assurances or short-term gimmicks.",
+      "360° digital marketing services cover different online marketing needs under one roof. These services can include SEO, local SEO, social media marketing, Google Ads, Facebook Ads, content writing, website development, and lead generation. At Rising India, we help businesses in Jaipur manage their online marketing in one place, so they can reach more people, get more enquiries, and build a strong online presence.",
   },
   {
-    question: "Does Rising India provide SEO and local SEO?",
+    question: "How Long Does It Take to Rank a Website on Google's First Page?",
     answer:
-      "Yes. We advise, implement, and analyze on-page SEO, technical SEO, and content, as well as Google Business Profile optimization so your business is easily discovered locally.",
+      "The time needed to rank a website on Google's first page depends on your keywords, website condition, competition, and SEO work. In many cases, SEO takes around 3 to 6 months to show early improvements, while competitive keywords may take longer. At Rising India, we focus on website improvements, useful content, keyword research, and link building to help your website improve its Google rankings over time. No agency can promise a fixed ranking or timeline.",
   },
   {
-    question: "How much do Rising India's digital marketing services cost?",
+    question: "Why Is My Website Not Showing on Google's First Page?",
     answer:
-      "Pricing depends on your goals, market competitiveness, and selected services. After a quick analysis of your current digital presence, we provide a transparent, custom quote aligned with your budget.",
+      "There can be several reasons why your website is not showing on Google's first page. Your website may have poor SEO, slow loading speed, weak content, technical issues, or strong competition. Sometimes, Google may not have properly indexed your pages. Our SEO team can check your website, find the problems, and suggest the right changes to help improve its search rankings.",
   },
   {
-    question: "Can Rising India manage Google Ads and social media together?",
+    question: "How Can I Get My Business on Google Maps?",
     answer:
-      "Yes. Our performance team develops, deploys, and optimizes both search and visual ad campaigns alongside active social media management so your spend targets the most probable buyers.",
+      "To show your business on Google Maps, you need to create and verify your Google Business Profile. Add the correct business name, address, phone number, working hours, services, and photos. You should also keep your profile updated and ask real customers for honest reviews. Rising India helps businesses with Google Business Profile setup and local SEO to improve their chances of appearing in relevant local searches.",
   },
   {
-    question: "How do businesses begin working with Rising India?",
+    question: "How Can Local SEO Help My Business Get More Customers?",
     answer:
-      "It's a simple process: share your business details and goals via our contact form or call us directly. We'll audit your current digital footprint, discuss your requirements, and propose a clear growth roadmap.",
+      "Local SEO helps your business appear when people nearby search for products or services on Google. For example, if someone searches for a restaurant, doctor, or digital marketing agency in Jaipur, local SEO can help your business become more visible in relevant searches. It includes Google Business Profile optimization, local keywords, customer reviews, and website improvements. This can help you get more calls, visits, and enquiries from nearby customers.",
+  },
+  {
+    question: "What Is the Difference Between Google Ads and Facebook Ads?",
+    answer:
+      "Google Ads show your business to people who are searching for products or services on Google. Facebook Ads help you reach people based on their interests, location, age, and other details on Facebook and Instagram. Google Ads can help you reach people who are already looking for your services, while Facebook Ads can help you introduce your business to new customers. The right choice depends on your business, target audience, and budget.",
+  },
+  {
+    question: "How Can I Choose the Best SEO Services in Jaipur?",
+    answer:
+      "When choosing SEO services in Jaipur, look for a team that offers keyword research, website SEO, technical SEO, local SEO, content improvement, and link building. Ask how they plan to improve your website rankings and whether they provide regular progress reports. Avoid agencies that promise instant results or guaranteed first-page rankings. At Rising India, we focus on practical SEO work that helps your website reach the right audience and bring more business enquiries.",
   },
 ];
