@@ -58,9 +58,9 @@ export default function GoogleProfileSection() {
             </div>
 
             {/* Right Verified Google Business Info Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white text-[#0B2241] rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/20 space-y-5">
-                <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div className="lg:col-span-5 min-w-0">
+              <div className="bg-white text-[#0B2241] rounded-2xl p-5 sm:p-8 shadow-2xl border border-white/20 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5">
                   <div className="flex items-center gap-3.5">
                     <div className="w-12 h-12 rounded-xl bg-[#FFF3EB] border border-[#F25C05]/20 flex items-center justify-center shrink-0">
                       <svg

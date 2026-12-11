@@ -7,8 +7,6 @@ import {
   CheckCircle2,
   Play,
   Pause,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import { heroContent } from "@/data/siteContent";
 
@@ -21,7 +19,6 @@ const HERO_CARD_VIDEO_URL =
 export default function HeroSection() {
   const cardVideoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
 
   const togglePlay = () => {
     const video = cardVideoRef.current;
@@ -59,11 +56,17 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Copy */}
           <div className="lg:col-span-6 space-y-7">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-[8px] sm:text-[10px] font-semibold text-[#FF8A3D]">
-              <span className="w-2 h-2 rounded-full bg-[#F25C05] animate-pulse" />
-               <a href="https://share.google/ur0tc7s3f2lqKUVtp" target="_blank" rel="noopener noreferrer">{heroContent.badge}
+            <div className="inline-flex items-center gap-2 max-w-full bg-white/10 border border-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-[#FF8A3D]">
+              <span className="w-2 h-2 rounded-full bg-[#F25C05] animate-pulse shrink-0" />
+              <a
+                href="https://share.google/ur0tc7s3f2lqKUVtp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="truncate"
+              >
+                {heroContent.badge}
               </a>
-              <ArrowRight className="w-3 h-3" />
+              <ArrowRight className="w-3 h-3 shrink-0" />
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
@@ -149,12 +152,12 @@ export default function HeroSection() {
                 </div>
 
                 {/* Bottom Caption */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-3">
-                  <div className="rounded-xl bg-[#0B2241]/80 backdrop-blur-md border border-white/15 px-4 py-2">
-                    <p className="text-xs font-bold text-[#FF8A3D] uppercase tracking-wider">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 flex items-center justify-between gap-3">
+                  <div className="rounded-xl bg-[#0B2241]/80 backdrop-blur-md border border-white/15 px-3 py-1.5 sm:px-4 sm:py-2 max-w-full">
+                    <p className="text-[10px] sm:text-xs font-bold text-[#FF8A3D] uppercase tracking-wider truncate">
                       360° Digital Growth Team
                     </p>
-                    <p className="text-xs sm:text-sm font-semibold text-white">
+                    <p className="text-[11px] sm:text-sm font-semibold text-white truncate">
                       Strategy • SEO • Web • Video • Paid Ads
                     </p>
                   </div>
