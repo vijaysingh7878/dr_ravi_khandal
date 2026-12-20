@@ -1,16 +1,23 @@
 "use client";
 
 import { MouseEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Users, LayoutGrid, Newspaper } from "lucide-react";
 import { siteConfig } from "@/data/siteContent";
+
+const tabs = [
+  { href: "/", label: "Home", icon: "/images/tab-home.png" },
+  { href: "/about-us", label: "Doctor", icon: "/images/tab-doctor-v2.png" },
+  { href: "/services", label: "Treatments", icon: "/images/tab-treatments.png" },
+  { href: "/blog", label: "Blogs", icon: "/images/tab-blogs.png" },
+] as const;
 
 export default function MobileBottomTabBar() {
   const pathname = usePathname();
   const digitsOnly = siteConfig.contact.phone.replace(/\D/g, "");
   const message = encodeURIComponent(
-    `Hi ${siteConfig.brandName}! I would like to know more about your digital marketing services.`
+    `Hi ${siteConfig.doctorName}! I would like to book an appointment / know more about laser & endoscopic surgery.`
   );
   const whatsappUrl = `https://wa.me/${digitsOnly}?text=${message}`;
 
@@ -26,11 +33,7 @@ export default function MobileBottomTabBar() {
     }
   };
 
-  const renderTab = (
-    href: string,
-    label: string,
-    Icon: typeof Home
-  ) => {
+  const renderTab = (href: string, label: string, icon: string) => {
     const active = isActive(href);
     return (
       <Link
@@ -39,28 +42,33 @@ export default function MobileBottomTabBar() {
         className="group relative flex flex-col items-center justify-center h-full gap-1 select-none"
       >
         <span
-          className={`relative flex items-center justify-center w-10 h-7 rounded-full transition-all duration-300 ease-out ${
+          className={`relative flex items-center justify-center w-8 h-8 rounded-full overflow-hidden transition-all duration-300 ease-out ${
             active
-              ? "bg-gradient-to-tr from-[#F25C05] to-[#FF8A3D] text-white shadow-md shadow-[#F25C05]/40 -translate-y-0.5"
-              : "text-[#0B2241]/55 group-hover:text-[#0B2241]"
+              ? "ring-2 ring-[#1F9D4A] shadow-md shadow-[#1F9D4A]/40 -translate-y-0.5"
+              : "group-hover:scale-105"
           }`}
         >
-          <Icon className="w-[18px] h-[18px]" strokeWidth={active ? 2.4 : 1.9} />
+          <Image
+            src={icon}
+            alt=""
+            width={32}
+            height={32}
+            className="h-full w-full object-contain"
+          />
         </span>
 
         <span
           className={`text-[10px] tracking-tight leading-none transition-colors duration-300 ${
             active
-              ? "font-extrabold text-[#F25C05]"
-              : "font-semibold text-[#0B2241]/60 group-hover:text-[#0B2241]"
+              ? "font-extrabold text-[#1F9D4A]"
+              : "font-semibold text-[#0B3D8C]/60 group-hover:text-[#0B3D8C]"
           }`}
         >
           {label}
         </span>
 
-        {/* Subtle glowing active dot */}
         <span
-          className={`h-1 w-1 rounded-full bg-[#F25C05] transition-all duration-300 ${
+          className={`h-1 w-1 rounded-full bg-[#1F9D4A] transition-all duration-300 ${
             active ? "opacity-100 scale-100" : "opacity-0 scale-0"
           }`}
         />
@@ -71,11 +79,11 @@ export default function MobileBottomTabBar() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="lg:hidden fixed bottom-3.5 left-3.5 right-3.5 z-50 rounded-[24px] bg-gradient-to-r from-[#FFF5EE]/85 via-white/85 to-[#FFF5EE]/85 backdrop-blur-2xl border border-[#F25C05]/20 shadow-[0_12px_36px_rgba(11,34,65,0.16)]"
+      className="lg:hidden fixed bottom-3.5 left-3.5 right-3.5 z-50 rounded-[24px] bg-gradient-to-r from-[#FFF5EE]/85 via-white/85 to-[#FFF5EE]/85 backdrop-blur-2xl border border-[#1F9D4A]/20 shadow-[0_12px_36px_rgba(11,34,65,0.16)]"
     >
       <div className="grid grid-cols-5 items-center h-[68px] px-1.5">
-        {renderTab("/", "Home", Home)}
-        {renderTab("/about-us", "About Us", Users)}
+        {renderTab(tabs[0].href, tabs[0].label, tabs[0].icon)}
+        {renderTab(tabs[1].href, tabs[1].label, tabs[1].icon)}
 
         {/* Center Elevated WhatsApp Button */}
         <div className="flex flex-col items-center justify-end -mt-6">
@@ -83,7 +91,7 @@ export default function MobileBottomTabBar() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Chat with ${siteConfig.brandName} on WhatsApp`}
+            aria-label={`Chat with ${siteConfig.doctorName} on WhatsApp`}
             className="relative flex items-center justify-center w-13 h-13 rounded-full bg-gradient-to-tr from-[#1EBE5D] to-[#25D366] text-white shadow-lg shadow-[#25D366]/45 ring-4 ring-white/90 active:scale-95 transition-transform"
           >
             <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-35 animate-ping" />
@@ -101,8 +109,8 @@ export default function MobileBottomTabBar() {
           </span>
         </div>
 
-        {renderTab("/services", "Services", LayoutGrid)}
-        {renderTab("/blog", "Blog", Newspaper)}
+        {renderTab(tabs[2].href, tabs[2].label, tabs[2].icon)}
+        {renderTab(tabs[3].href, tabs[3].label, tabs[3].icon)}
       </div>
     </nav>
   );

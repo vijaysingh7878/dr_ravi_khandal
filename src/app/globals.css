@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-navy: #0B2241;
-  --color-navy-dark: #07172E;
-  --color-navy-light: #153560;
-  --color-orange: #F25C05;
-  --color-orange-hover: #D94E00;
-  --color-orange-light: #FFF3EB;
+  /* Doctor Khandal logo palette: royal blue + medical green */
+  --color-navy: #0B3D8C;
+  --color-navy-dark: #072A63;
+  --color-navy-light: #1A5099;
+  --color-green: #1F9D4A;
+  --color-green-hover: #178A3E;
+  --color-green-light: #E8F7EE;
+  --color-green-soft: #5FCF84;
   --font-sans: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
@@ -18,7 +20,7 @@ body {
 
 body {
   background-color: #ffffff;
-  color: #0B2241;
+  color: #0B3D8C;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -66,11 +68,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-backdrop-in {
-  animation: backdropFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: backdropFadeIn 560ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 
 .animate-backdrop-out {
-  animation: backdropFadeOut 260ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: backdropFadeOut 820ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .animate-modal-in {
@@ -104,4 +106,52 @@ h1, h2, h3, h4, h5, h6 {
   transform-origin: bottom left;
   will-change: transform, opacity;
   animation: popupHingeFall 850ms cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes popupImageIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0) scale(0.72);
+    filter: blur(12px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.018);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes popupImageOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+    filter: blur(0.4px);
+  }
+}
+
+.popup-image-in {
+  animation: popupImageIn 860ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.popup-image-out {
+  animation: popupImageOut 980ms cubic-bezier(0.33, 0.1, 0.25, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-image-in,
+  .popup-image-out,
+  .animate-backdrop-in,
+  .animate-backdrop-out {
+    animation-duration: 1ms;
+  }
 }

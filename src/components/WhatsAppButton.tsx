@@ -5,7 +5,7 @@ export default function WhatsAppButton() {
   const digitsOnly = siteConfig.contact.phone.replace(/\D/g, "");
   const telHref = `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`;
   const message = encodeURIComponent(
-    `Hi ${siteConfig.brandName}! I would like to know more about your digital marketing services.`
+    `Hi ${siteConfig.doctorName}! I would like to book an appointment / know more about laser & endoscopic surgery.`
   );
   const whatsappUrl = `https://wa.me/${digitsOnly}?text=${message}`;
 
@@ -14,16 +14,16 @@ export default function WhatsAppButton() {
       {/* Phone Call Button */}
       <a
         href={telHref}
-        aria-label={`Call ${siteConfig.brandName}`}
+        aria-label={`Call ${siteConfig.doctorName}`}
         className="group flex items-center gap-2.5"
       >
-        <span className="pointer-events-none hidden sm:inline-flex items-center rounded-full bg-[#0B2241] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
+        <span className="pointer-events-none hidden sm:inline-flex items-center rounded-full bg-[#0B3D8C] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
           Call Us Now
         </span>
 
         <span className="relative flex h-11 w-11 items-center justify-center">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-[#F25C05] opacity-45 animate-ping" />
-          <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F25C05] text-white shadow-lg shadow-[#F25C05]/40 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:bg-[#D94E00]">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-[#1F9D4A] opacity-45 animate-ping" />
+          <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#1F9D4A] text-white shadow-lg shadow-[#1F9D4A]/40 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:bg-[#178A3E]">
             <Phone className="h-5 w-5" />
           </span>
         </span>
@@ -34,10 +34,10 @@ export default function WhatsAppButton() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat with ${siteConfig.brandName} on WhatsApp`}
+        aria-label={`Chat with ${siteConfig.doctorName} on WhatsApp`}
         className="group hidden lg:flex items-center gap-2.5"
       >
-        <span className="pointer-events-none hidden sm:inline-flex items-center rounded-full bg-[#0B2241] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
+        <span className="pointer-events-none hidden sm:inline-flex items-center rounded-full bg-[#0B3D8C] px-3.5 py-1.5 text-xs font-bold text-white shadow-lg opacity-0 translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 ease-out">
           Chat on WhatsApp
         </span>
 

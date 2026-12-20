@@ -43,18 +43,18 @@ export default async function BlogDetailPage({
   return (
     <div>
       {/* Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B2241] via-[#0E2B52] to-[#07172E] text-white py-16 lg:py-20">
-        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#F25C05]/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B3D8C] via-[#0E3A75] to-[#072A63] text-white py-16 lg:py-20">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#1F9D4A]/20 blur-3xl" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-[#FF8A3D] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-[#5FCF84] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to All Blogs
           </Link>
 
-          <span className="inline-block rounded-full bg-[#F25C05] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+          <span className="inline-block rounded-full bg-[#1F9D4A] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
             {post.category}
           </span>
 
@@ -64,15 +64,15 @@ export default async function BlogDetailPage({
 
           <div className="flex flex-wrap items-center gap-5 text-sm text-slate-300 pt-1">
             <span className="inline-flex items-center gap-1.5">
-              <User className="w-4 h-4 text-[#F25C05]" />
+              <User className="w-4 h-4 text-[#1F9D4A]" />
               {post.author}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#F25C05]" />
+              <Calendar className="w-4 h-4 text-[#1F9D4A]" />
               {post.date}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#F25C05]" />
+              <Clock className="w-4 h-4 text-[#1F9D4A]" />
               {post.readTime}
             </span>
           </div>
@@ -82,7 +82,7 @@ export default async function BlogDetailPage({
       {/* Article Body */}
       <section className="py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <p className="text-lg font-medium text-[#0B2241] leading-relaxed border-l-4 border-[#F25C05] pl-5 py-1 bg-[#FFF3EB]/60 rounded-r-xl">
+          <p className="text-lg font-medium text-[#0B3D8C] leading-relaxed border-l-4 border-[#1F9D4A] pl-5 py-1 bg-[#E8F7EE]/60 rounded-r-xl">
             {post.excerpt}
           </p>
 
@@ -93,20 +93,20 @@ export default async function BlogDetailPage({
           </div>
 
           {/* CTA Card */}
-          <div className="mt-12 rounded-2xl bg-[#0B2241] text-white p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="mt-12 rounded-2xl bg-[#0B3D8C] text-white p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <h2 className="text-xl sm:text-2xl font-extrabold">
-                Need help implementing this for your business?
+                Need a consultation about these symptoms?
               </h2>
               <p className="text-sm text-slate-300">
-                Talk to {siteConfig.brandName} experts for a tailored growth strategy.
+                Book a visit with {siteConfig.doctorName} at Shri Ganpati Hospital, Jaipur.
               </p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#F25C05] hover:bg-[#D94E00] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors shrink-0"
+              className="inline-flex items-center gap-2 bg-[#1F9D4A] hover:bg-[#178A3E] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors shrink-0"
             >
-              Contact Us
+              Book Appointment
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -116,20 +116,20 @@ export default async function BlogDetailPage({
       {/* Related Articles */}
       <section className="py-16 bg-[#F8FAFC] border-t border-slate-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2241]">
-            More From Our Blog
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3D8C]">
+            More health articles
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/blog/${item.slug}`}
-                className="group bg-white rounded-xl border border-slate-200 hover:border-[#F25C05] p-6 transition-all"
+                className="group bg-white rounded-xl border border-slate-200 hover:border-[#1F9D4A] p-6 transition-all"
               >
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#F25C05]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1F9D4A]">
                   {item.category}
                 </span>
-                <h3 className="text-base font-bold text-[#0B2241] group-hover:text-[#F25C05] transition-colors mt-2">
+                <h3 className="text-base font-bold text-[#0B3D8C] group-hover:text-[#1F9D4A] transition-colors mt-2">
                   {item.title}
                 </h3>
                 <p className="text-xs text-slate-500 mt-3">{item.date}</p>

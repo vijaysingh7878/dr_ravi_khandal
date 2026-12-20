@@ -1,235 +1,230 @@
 "use client";
 
-import { useEffect, useState, useCallback, FormEvent } from "react";
-import { X, Send, CheckCircle2, Sparkles, PhoneCall } from "lucide-react";
-import { siteConfig } from "@/data/siteContent";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { X } from "lucide-react";
 
-const EXIT_DURATION_MS = 720;
+type PopupPhase = "hidden" | "open" | "closing";
 
-type PopupPhase = "hidden" | "entering" | "open" | "exiting";
+const ENTER_DELAY_MS = 380;
+const EXIT_DURATION_MS = 980;
+
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function dissolveImage(
+  image: HTMLImageElement,
+  canvas: HTMLCanvasElement,
+  duration: number,
+  onDone: () => void
+) {
+  const rect = image.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.max(1, Math.round(rect.width));
+  const height = Math.max(1, Math.round(rect.height));
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  canvas.style.opacity = "1";
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    onDone();
+    return () => undefined;
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(image, 0, 0, width, height);
+  image.style.visibility = "hidden";
+
+  const pixel = width < 420 ? 8 : 11;
+  const cols = Math.ceil(width / pixel);
+  const rows = Math.ceil(height / pixel);
+  const cells: Array<[number, number, number]> = [];
+
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) {
+      const scatter = (Math.random() - 0.5) * 10;
+      cells.push([x, y, scatter]);
+    }
+  }
+
+  for (let i = cells.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j], cells[i]];
+  }
+
+  let frameId = 0;
+  let cleared = 0;
+  const start = performance.now();
+
+  const tick = (now: number) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = easeInOutCubic(progress);
+    const target = Math.floor(eased * cells.length);
+
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    while (cleared < target) {
+      const [x, y, scatter] = cells[cleared];
+      const size = pixel + (cleared % 3 === 0 ? 1.2 : 0.4);
+      ctx.fillRect(
+        x * pixel + scatter * 0.15,
+        y * pixel + scatter * 0.12,
+        size,
+        size
+      );
+      cleared += 1;
+    }
+    ctx.restore();
+
+    const fade = 1 - Math.max(0, progress - 0.82) / 0.18;
+    canvas.style.opacity = String(fade);
+    canvas.style.transform = `translate3d(0, ${progress * 8}px, 0) scale(${1 - progress * 0.04})`;
+
+    if (progress < 1) {
+      frameId = window.requestAnimationFrame(tick);
+    } else {
+      onDone();
+    }
+  };
+
+  frameId = window.requestAnimationFrame(tick);
+  return () => window.cancelAnimationFrame(frameId);
+}
 
 export default function ContactPopup() {
   const [phase, setPhase] = useState<PopupPhase>("hidden");
-  const [submitted, setSubmitted] = useState(false);
+  const imageWrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stopDissolveRef = useRef<(() => void) | null>(null);
+
+  const finishClose = useCallback(() => {
+    stopDissolveRef.current?.();
+    stopDissolveRef.current = null;
+    setPhase("hidden");
+  }, []);
 
   const handleClose = useCallback(() => {
-    if (phase === "exiting" || phase === "hidden") return;
-    setPhase("exiting");
-    setTimeout(() => {
-      setPhase("hidden");
-    }, EXIT_DURATION_MS);
+    if (phase !== "open") return;
+    setPhase("closing");
   }, [phase]);
 
   useEffect(() => {
-    const openTimer = setTimeout(() => {
-      // Mount off-screen on the LEFT first
-      setPhase("entering");
-      // Next paint frames: glide smoothly into center
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setPhase("open");
-        });
-      });
-    }, 650);
+    const openTimer = window.setTimeout(() => {
+      setPhase("open");
+    }, ENTER_DELAY_MS);
 
-    return () => clearTimeout(openTimer);
+    return () => window.clearTimeout(openTimer);
   }, []);
 
   useEffect(() => {
     if (phase === "hidden") return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         handleClose();
       }
     };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [phase, handleClose]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
+  useEffect(() => {
+    if (phase !== "closing") return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      const timer = window.setTimeout(finishClose, 180);
+      return () => window.clearTimeout(timer);
+    }
+
+    const image = imageWrapRef.current?.querySelector("img");
+    const canvas = canvasRef.current;
+    if (!image || !canvas) {
+      const timer = window.setTimeout(finishClose, EXIT_DURATION_MS);
+      return () => window.clearTimeout(timer);
+    }
+
+    const startDissolve = () => {
+      stopDissolveRef.current = dissolveImage(image, canvas, EXIT_DURATION_MS, finishClose);
+    };
+
+    if (!image.complete || image.naturalWidth === 0) {
+      image.decode().then(startDissolve).catch(finishClose);
+    } else {
+      startDissolve();
+    }
+
+    return () => {
+      stopDissolveRef.current?.();
+      stopDissolveRef.current = null;
+    };
+  }, [phase, finishClose]);
 
   if (phase === "hidden") return null;
 
-  const isBackdropVisible = phase === "open";
-
-  // Pure GPU inline transform transitions — zero class/keyframe handoff glitch
-  const cardStyle: React.CSSProperties =
-    phase === "entering"
-      ? {
-          transformOrigin: "bottom left",
-          transform: "translate3d(-110vw, 0, 0) rotate(0deg)",
-          opacity: 0,
-          transition: "none",
-        }
-      : phase === "open"
-      ? {
-          transformOrigin: "bottom left",
-          transform: "translate3d(0, 0, 0) rotate(0deg)",
-          opacity: 1,
-          transition:
-            "transform 550ms cubic-bezier(0.16, 1, 0.3, 1), opacity 450ms ease-out",
-        }
-      : {
-          transformOrigin: "bottom left",
-          transform: "translate3d(0, 110vh, 0) rotate(42deg)",
-          opacity: 0,
-          transition:
-            "transform 700ms cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 600ms ease-in",
-        };
+  const isClosing = phase === "closing";
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden"
+      className="fixed inset-0 z-[100] flex items-center justify-center px-3 pb-[max(5.5rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="contact-popup-title"
+      aria-label="Piles health tip"
     >
-      {/* Smooth Animated Backdrop */}
-      <div
+      <button
+        type="button"
+        aria-label="Close health tip popup"
         onClick={handleClose}
-        className={`absolute inset-0 bg-[#07172E]/70 transition-all duration-700 ease-out ${
-          isBackdropVisible
-            ? "opacity-100 backdrop-blur-sm"
-            : "opacity-0 backdrop-blur-none"
+        className={`absolute inset-0 bg-[#072A63]/70 backdrop-blur-sm ${
+          isClosing ? "animate-backdrop-out" : "animate-backdrop-in"
         }`}
       />
 
-      {/* Modal Card: enters from left, hinges & falls smoothly from bottom-left corner on close */}
       <div
-        style={cardStyle}
-        className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl border border-slate-200/80 will-change-transform"
+        className={`relative z-10 flex w-full max-w-[min(94vw,860px)] items-center justify-center will-change-transform ${
+          isClosing ? "popup-image-out" : "popup-image-in"
+        }`}
       >
-        {/* Top Branded Header */}
-        <div className="relative bg-gradient-to-r from-[#0B2241] via-[#123059] to-[#0B2241] px-6 py-6 text-white">
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Close contact popup"
-            className="absolute right-4 top-4 w-9 h-9 rounded-full bg-white/10 hover:bg-[#F25C05] text-white flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close health tip"
+          className={`absolute -right-1 -top-1 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B3D8C] shadow-md transition-opacity duration-300 hover:bg-[#E8F7EE] sm:right-2 sm:top-2 sm:h-10 sm:w-10 ${
+            isClosing ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+        >
+          <X className="h-5 w-5" />
+        </button>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F25C05]/20 border border-[#F25C05]/40 px-3 py-1 text-xs font-semibold text-[#FF9B57] mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            Free 30-Minute Strategy Call
-          </div>
-          <h2
-            id="contact-popup-title"
-            className="text-xl sm:text-2xl font-extrabold leading-snug pr-8"
-          >
-            Ready to Scale Your Brand to the Next Level?
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1.5">
-            Get a custom SEO, Web &amp; Ads roadmap from {siteConfig.brandName} experts.
-          </p>
-        </div>
-
-        {/* Body */}
-        <div className="p-6">
-          {submitted ? (
-            <div className="py-6 text-center space-y-4">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-extrabold text-[#0B2241]">
-                Request Received!
-              </h3>
-              <p className="text-sm text-slate-600 max-w-sm mx-auto">
-                Thank you for reaching out to {siteConfig.brandName}. Our strategist will contact you shortly.
-              </p>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="inline-flex items-center justify-center bg-[#0B2241] hover:bg-[#153560] text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
-              >
-                Continue Exploring
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                    Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your full name"
-                    className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#0B2241] focus:bg-white focus:border-[#F25C05] focus:outline-none focus:ring-2 focus:ring-[#F25C05]/20 transition-all"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210"
-                    className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#0B2241] focus:bg-white focus:border-[#F25C05] focus:outline-none focus:ring-2 focus:ring-[#F25C05]/20 transition-all"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="you@company.com"
-                  className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#0B2241] focus:bg-white focus:border-[#F25C05] focus:outline-none focus:ring-2 focus:ring-[#F25C05]/20 transition-all"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-                  Message
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Tell us what service you need (SEO, Web Development, Video Editing, Ads...)"
-                  className="w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm text-[#0B2241] focus:bg-white focus:border-[#F25C05] focus:outline-none focus:ring-2 focus:ring-[#F25C05]/20 transition-all"
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-[#0B2241] transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#F25C05] hover:bg-[#D94E00] text-white text-sm font-semibold px-6 py-2.5 rounded-lg shadow-md shadow-[#F25C05]/25 transition-all cursor-pointer"
-                >
-                  Send Request
-                  <Send className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500">
-                <PhoneCall className="w-3.5 h-3.5 text-[#F25C05]" />
-                <span>
-                  Or call us directly at{" "}
-                  <a
-                    href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`}
-                    className="font-bold text-[#0B2241] hover:text-[#F25C05]"
-                  >
-                    {siteConfig.contact.phone}
-                  </a>
-                </span>
-              </div>
-            </form>
-          )}
+        <div ref={imageWrapRef} className="relative w-full">
+          <Image
+            src="/images/health-tip-popup-v3.jpg"
+            alt="Health guide: Piles se bachav ke liye 4 aasaan upay — fibre, paani, exercise aur toilet habits"
+            width={1600}
+            height={900}
+            priority
+            sizes="(max-width: 640px) 94vw, (max-width: 1024px) 86vw, 860px"
+            className="h-auto max-h-[min(72dvh,900px)] w-full rounded-xl object-contain shadow-2xl sm:max-h-[min(82dvh,900px)] sm:rounded-2xl"
+          />
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 h-full w-full rounded-xl sm:rounded-2xl ${
+              isClosing ? "opacity-100" : "opacity-0"
+            }`}
+          />
         </div>
       </div>
     </div>

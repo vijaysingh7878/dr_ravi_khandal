@@ -51,7 +51,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               setVisibleCount(6);
             }}
             placeholder="Search blogs..."
-            className="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] pl-10 pr-4 py-2.5 text-sm text-[#0B2241] focus:bg-white focus:border-[#F25C05] focus:outline-none focus:ring-2 focus:ring-[#F25C05]/20 transition-all"
+            className="w-full rounded-xl border border-slate-300 bg-[#F8FAFC] pl-10 pr-4 py-2.5 text-sm text-[#0B3D8C] focus:bg-white focus:border-[#1F9D4A] focus:outline-none focus:ring-2 focus:ring-[#1F9D4A]/20 transition-all"
           />
         </div>
 
@@ -69,8 +69,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 }}
                 className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#F25C05] text-white shadow-sm shadow-[#F25C05]/30"
-                    : "bg-[#F8FAFC] text-[#0B2241] border border-slate-200 hover:border-[#F25C05] hover:text-[#F25C05]"
+                    ? "bg-[#1F9D4A] text-white shadow-sm shadow-[#1F9D4A]/30"
+                    : "bg-[#F8FAFC] text-[#0B3D8C] border border-slate-200 hover:border-[#1F9D4A] hover:text-[#1F9D4A]"
                 }`}
               >
                 {cat}
@@ -83,7 +83,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
       {/* Blog Cards Grid */}
       {shownPosts.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-          <p className="text-lg font-bold text-[#0B2241]">No matching blogs found</p>
+          <p className="text-lg font-bold text-[#0B3D8C]">No matching blogs found</p>
           <p className="text-sm text-slate-500">
             Try clearing your search or selecting another category.
           </p>
@@ -93,7 +93,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               setQuery("");
               setSelectedCategory("All");
             }}
-            className="inline-flex items-center justify-center bg-[#0B2241] text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
+            className="inline-flex items-center justify-center bg-[#0B3D8C] text-white text-xs font-semibold px-5 py-2.5 rounded-lg cursor-pointer"
           >
             Reset Filters
           </button>
@@ -103,16 +103,16 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           {shownPosts.map((post) => (
             <article
               key={post.slug}
-              className="group bg-white rounded-2xl border border-slate-200 hover:border-[#F25C05] shadow-sm hover:shadow-xl hover:shadow-[#0B2241]/5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+              className="group bg-white rounded-2xl border border-slate-200 hover:border-[#1F9D4A] shadow-sm hover:shadow-xl hover:shadow-[#0B3D8C]/5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {/* Branded Top Banner */}
-                <div className="relative h-44 bg-gradient-to-br from-[#0B2241] via-[#13335F] to-[#07172E] p-6 flex flex-col justify-between">
-                  <span className="self-start inline-block rounded-full bg-[#F25C05] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <div className="relative h-44 bg-gradient-to-br from-[#0B3D8C] via-[#13335F] to-[#072A63] p-6 flex flex-col justify-between">
+                  <span className="self-start inline-block rounded-full bg-[#1F9D4A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                     {post.category}
                   </span>
                   <p className="text-white/90 text-xs font-semibold uppercase tracking-widest">
-                    Rising India Insights
+                    Health Education
                   </p>
                 </div>
 
@@ -120,16 +120,16 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 <div className="p-6 space-y-3">
                   <div className="flex items-center gap-4 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#F25C05]" />
+                      <Calendar className="w-3.5 h-3.5 text-[#1F9D4A]" />
                       {post.date}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#F25C05]" />
+                      <Clock className="w-3.5 h-3.5 text-[#1F9D4A]" />
                       {post.readTime}
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-[#0B2241] group-hover:text-[#F25C05] transition-colors leading-snug">
+                  <h2 className="text-lg font-bold text-[#0B3D8C] group-hover:text-[#1F9D4A] transition-colors leading-snug">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h2>
 
@@ -142,7 +142,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <div className="px-6 pb-6 pt-2">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#F25C05] hover:text-[#D94E00] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1F9D4A] hover:text-[#178A3E] transition-colors"
                 >
                   Read More »
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -159,7 +159,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + 3)}
-            className="inline-flex items-center gap-2 bg-[#0B2241] hover:bg-[#153560] text-white text-sm font-semibold px-8 py-3.5 rounded-lg shadow-md transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#0B3D8C] hover:bg-[#1A5099] text-white text-sm font-semibold px-8 py-3.5 rounded-lg shadow-md transition-colors cursor-pointer"
           >
             Load More Blogs
             <ArrowRight className="w-4 h-4" />
