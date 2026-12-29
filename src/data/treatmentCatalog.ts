@@ -134,20 +134,23 @@ export const treatmentCategories: TreatmentCategory[] = [
       { slug: "laparoscopic-appendix-surgery", title: "Laparoscopic Appendix Surgery",
         imagePath: "/images/Gemini_Generated_Image_a96e305ee21c2221.png",
        },
-      // {
-      //   slug: "laparoscopic-uterus-ovarian-surgery",
-      //   title: "Laparoscopic Uterus & Ovarian Surgery",
-      // },
-      // { slug: "laparoscopic-varicocele-surgery", title: "Laparoscopic Varicocele Surgery" },
-      // { slug: "laparoscopic-intestinal-surgery", title: "Laparoscopic Intestinal Surgery" },
-      // {
-      //   slug: "laparoscopic-hydatid-cyst-surgery",
-      //   title: "Laparoscopic Hydatid Cyst Surgery",
-      // },
-      // {
-      //   slug: "laparoscopic-liver-abscess-drainage",
-      //   title: "Laparoscopic Liver Abscess Drainage",
-      // },
+      {
+        slug: "laparoscopic-uterus-ovarian-surgery",
+        title: "Laparoscopic Uterus & Ovarian Surgery",
+        imagePath: "/images/Laparoscopic-UterusOvarian-Surgery.png",
+      },
+      { slug: "laparoscopic-varicocele-surgery", title: "Laparoscopic Varicocele Surgery", imagePath: "/images/Laparoscopic-Varicocele-Surgery.png" },
+      { slug: "laparoscopic-intestinal-surgery", title: "Laparoscopic Intestinal Surgery", imagePath: "/images/Laparoscopic-Intestinal-Surgery.png" },
+      {
+        slug: "laparoscopic-hydatid-cyst-surgery",
+        title: "Laparoscopic Hydatid Cyst Surgery",
+        imagePath: "/images/Laparoscopic-Hydatid-Cyst-Surgery.png",
+      },
+      {
+        slug: "laparoscopic-liver-abscess-drainage",
+        title: "Laparoscopic Liver Abscess Drainage",
+        imagePath: "/images/Laparoscopic-Liver-abcess-Drainage-Surgery.png",
+      },
     ],
   },
   {
@@ -161,16 +164,17 @@ export const treatmentCategories: TreatmentCategory[] = [
     items: [
       { slug: "ingrown-toenail-treatment", title: "Ingrown Toenail Treatment",imagePath: "/images/Ingrown-Toenail-Treatment.png" },
       { slug: "cyst-lipoma-removal", title: "Cyst & Lipoma Removal", imagePath: "/images/cyst-lipoma.png" },
-      // {
-      //   slug: "breast-lump-evaluation-surgery",
-      //   title: "Breast Lump Evaluation & Surgery",
-      // },
-      // { slug: "gynecomastia-treatment", title: "Gynecomastia Treatment" },
-      // { slug: "varicocele-treatment", title: "Varicocele Treatment" },
-      // { slug: "cellulitis-treatment", title: "Cellulitis Treatment" },
-      // { slug: "skin-grafting", title: "Skin Grafting" },
+      {
+        slug: "breast-lump-evaluation-surgery",
+        title: "Breast Lump Evaluation & Surgery",
+        imagePath: "/images/Breast-Lump.png",
+      },
+      { slug: "gynecomastia-treatment", title: "Gynecomastia Treatment", imagePath: "/images/Gynacomastia.png" },
+      { slug: "varicocele-treatment", title: "Varicocele Treatment", imagePath: "/images/Varicocele.png" },
+      { slug: "cellulitis-treatment", title: "Cellulitis Treatment", imagePath: "/images/Cellulitis.png" },
+      { slug: "skin-grafting", title: "Skin Grafting", imagePath: "/images/Skin-Grafting.png" },
       { slug: "surgical-debridement", title: "Surgical Debridement", imagePath: "/images/Surgical-Debridement.png" },
-      // { slug: "lymph-node-biopsy", title: "Lymph Node Biopsy" },
+      { slug: "lymph-node-biopsy", title: "Lymph Node Biopsy", imagePath: "/images/Lymph-Node-Biopsy.png" },
       {
         slug: "wound-care-diabetic-foot",
         title: "Wound Care",
@@ -875,181 +879,181 @@ const treatmentCopy: Record<string, TreatmentCopy> = {
       },
     ],
   },
-  // "laparoscopic-uterus-ovarian-surgery": {
-  //   tagline: "Keyhole surgery for selected uterus and ovarian conditions.",
-  //   description:
-  //     "Laparoscopic uterus and ovarian surgery may be used for selected cysts, fibroids, or other gynaecological surgical problems after imaging and specialist review.",
-  //   highlights: [
-  //     "Ultrasound and symptoms reviewed first",
-  //     "Fertility and organ-preserving options discussed when relevant",
-  //     "Open surgery used if laparoscopy is not safe",
-  //   ],
-  //   overview: [
-  //     "Ovarian cysts, fibroids, and related conditions can cause pain, bleeding, or pressure symptoms.",
-  //     "Not every cyst needs surgery. Size, appearance, and symptoms guide the plan.",
-  //     "When surgery is advised, laparoscopy is used if it is suitable. Emergency torsion or rupture needs urgent hospital care.",
-  //   ],
-  //   whoItHelps: [
-  //     "Pelvic pain linked with a cyst or fibroid",
-  //     "A mass needing surgical assessment",
-  //     "Symptoms not settling with observation",
-  //     "Patients advised keyhole surgery after review",
-  //   ],
-  //   procedure: standardPlan("a uterus or ovarian surgical condition"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Do all ovarian cysts need surgery?",
-  //       answer:
-  //         "No. Many simple cysts are observed. Surgery is considered for persistent, large, symptomatic, or suspicious cysts.",
-  //     },
-  //     {
-  //       question: "Is laparoscopy always possible?",
-  //       answer:
-  //         "No. Size, adhesions, suspected cancer, or emergency findings may need open surgery.",
-  //     },
-  //   ],
-  // },
-  // "laparoscopic-varicocele-surgery": {
-  //   tagline: "Keyhole repair for selected varicoceles.",
-  //   description:
-  //     "Laparoscopic varicocele surgery treats enlarged scrotal veins in selected patients, usually after examination and ultrasound.",
-  //   highlights: [
-  //     "Pain, fertility, and examination reviewed",
-  //     "Ultrasound used when needed",
-  //     "Surgery only if clinically indicated",
-  //   ],
-  //   overview: [
-  //     "A varicocele is a swelling of veins around the testis. It may cause a dragging ache or be found during fertility evaluation.",
-  //     "Many varicoceles need no operation. Surgery is discussed for pain, testicular size difference, or selected fertility concerns.",
-  //     "Laparoscopy is one surgical route. Recovery and recurrence risk are explained before consent.",
-  //   ],
-  //   whoItHelps: [
-  //     "A dragging scrotal ache",
-  //     "Visible or palpable varicose veins in the scrotum",
-  //     "Varicocele found during fertility work-up",
-  //     "Symptoms not settling with support and observation",
-  //   ],
-  //   procedure: standardPlan("a varicocele"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Does every varicocele need surgery?",
-  //       answer:
-  //         "No. Observation is common when there is no pain, size change, or fertility indication.",
-  //     },
-  //     {
-  //       question: "Will surgery guarantee fertility improvement?",
-  //       answer:
-  //         "No. Fertility depends on several factors. Surgery is one part of care when indicated.",
-  //     },
-  //   ],
-  // },
-  // "laparoscopic-intestinal-surgery": {
-  //   tagline: "Keyhole surgery for selected intestinal conditions.",
-  //   description:
-  //     "Laparoscopic intestinal surgery may be used for selected bowel problems after imaging and diagnosis. Emergency obstruction or perforation needs urgent care.",
-  //   highlights: [
-  //     "Diagnosis confirmed before planned surgery",
-  //     "Laparoscopy used when bowel findings allow",
-  //     "Open conversion explained if needed for safety",
-  //   ],
-  //   overview: [
-  //     "Intestinal surgery covers selected bowel conditions that have not settled with medical care.",
-  //     "Planned laparoscopy depends on the disease, previous surgery, and imaging.",
-  //     "Vomiting, a swollen abdomen, or severe constant pain needs emergency assessment rather than a routine visit.",
-  //   ],
-  //   whoItHelps: [
-  //     "A bowel condition advised for surgery",
-  //     "Need for keyhole assessment or resection when suitable",
-  //     "Symptoms reviewed with scans",
-  //     "Patients counselled about open surgery if required",
-  //   ],
-  //   procedure: standardPlan("an intestinal surgical condition"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Can all bowel operations be done laparoscopically?",
-  //       answer:
-  //         "No. Emergency findings, dense adhesions, or cancer-related decisions may need open surgery.",
-  //     },
-  //     {
-  //       question: "When is bowel pain an emergency?",
-  //       answer:
-  //         "Seek urgent care for persistent vomiting, a rigid abdomen, fever, or pain that is rapidly worsening.",
-  //     },
-  //   ],
-  // },
-  // "laparoscopic-hydatid-cyst-surgery": {
-  //   tagline: "Surgical planning for selected hydatid cysts.",
-  //   description:
-  //     "Hydatid cyst surgery needs careful planning to reduce spill risk. Laparoscopy is used only in selected cases after imaging and medical preparation.",
-  //   highlights: [
-  //     "Imaging reviewed before any procedure",
-  //     "Medicines may be used around surgery",
-  //     "Technique chosen to limit cyst spill",
-  //   ],
-  //   overview: [
-  //     "A hydatid cyst is caused by a parasitic infection, often in the liver. Many patients have few symptoms until the cyst enlarges.",
-  //     "Surgery is considered for selected symptomatic or complicated cysts. Not every cyst is operated immediately.",
-  //     "Laparoscopy is possible in selected anatomy. Open surgery remains appropriate when safer.",
-  //   ],
-  //   whoItHelps: [
-  //     "A hydatid cyst confirmed on imaging",
-  //     "Pain or pressure from a liver cyst",
-  //     "Need for surgical review after medical advice",
-  //     "Complicated cysts needing hospital care",
-  //   ],
-  //   procedure: standardPlan("a hydatid cyst"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Is every hydatid cyst treated with laparoscopy?",
-  //       answer:
-  //         "No. Site, size, and complication risk decide the approach.",
-  //     },
-  //     {
-  //       question: "Are medicines needed?",
-  //       answer:
-  //         "Anti-parasitic medicines are often used around treatment. The exact course is decided by the treating team.",
-  //     },
-  //   ],
-  // },
-  // "laparoscopic-liver-abscess-drainage": {
-  //   tagline: "Drainage of selected liver abscesses, including a laparoscopic route when needed.",
-  //   description:
-  //     "Liver abscess treatment usually starts with antibiotics and image-guided drainage. Laparoscopic drainage is considered when simpler drainage is not suitable.",
-  //   highlights: [
-  //     "Fever and imaging reviewed promptly",
-  //     "Antibiotics started as advised",
-  //     "Drainage method chosen by abscess type and response",
-  //   ],
-  //   overview: [
-  //     "A liver abscess can cause fever, right-upper abdominal pain, and feeling unwell. Blood tests and ultrasound or CT help confirm it.",
-  //     "Many abscesses drain with a needle or catheter under imaging. Surgery is reserved for selected cases.",
-  //     "High fever, jaundice, or collapse needs hospital care.",
-  //   ],
-  //   whoItHelps: [
-  //     "Fever with right-upper abdominal pain",
-  //     "A liver abscess seen on scan",
-  //     "Incomplete response to initial drainage",
-  //     "Need for surgical drainage review",
-  //   ],
-  //   procedure: standardPlan("a liver abscess"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Does every liver abscess need laparoscopy?",
-  //       answer:
-  //         "No. Antibiotics and image-guided drainage treat many cases. Surgery is for selected situations.",
-  //     },
-  //     {
-  //       question: "How long do antibiotics continue?",
-  //       answer:
-  //         "The course depends on the organism, size, and clinical response. Stopping early can allow relapse.",
-  //     },
-  //   ],
-  // },
+  "laparoscopic-uterus-ovarian-surgery": {
+    tagline: "Keyhole surgery for selected uterus and ovarian conditions.",
+    description:
+      "Laparoscopic uterus and ovarian surgery may be used for selected cysts, fibroids, or other gynaecological surgical problems after imaging and specialist review.",
+    highlights: [
+      "Ultrasound and symptoms reviewed first",
+      "Fertility and organ-preserving options discussed when relevant",
+      "Open surgery used if laparoscopy is not safe",
+    ],
+    overview: [
+      "Ovarian cysts, fibroids, and related conditions can cause pain, bleeding, or pressure symptoms.",
+      "Not every cyst needs surgery. Size, appearance, and symptoms guide the plan.",
+      "When surgery is advised, laparoscopy is used if it is suitable. Emergency torsion or rupture needs urgent hospital care.",
+    ],
+    whoItHelps: [
+      "Pelvic pain linked with a cyst or fibroid",
+      "A mass needing surgical assessment",
+      "Symptoms not settling with observation",
+      "Patients advised keyhole surgery after review",
+    ],
+    procedure: standardPlan("a uterus or ovarian surgical condition"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Do all ovarian cysts need surgery?",
+        answer:
+          "No. Many simple cysts are observed. Surgery is considered for persistent, large, symptomatic, or suspicious cysts.",
+      },
+      {
+        question: "Is laparoscopy always possible?",
+        answer:
+          "No. Size, adhesions, suspected cancer, or emergency findings may need open surgery.",
+      },
+    ],
+  },
+  "laparoscopic-varicocele-surgery": {
+    tagline: "Keyhole repair for selected varicoceles.",
+    description:
+      "Laparoscopic varicocele surgery treats enlarged scrotal veins in selected patients, usually after examination and ultrasound.",
+    highlights: [
+      "Pain, fertility, and examination reviewed",
+      "Ultrasound used when needed",
+      "Surgery only if clinically indicated",
+    ],
+    overview: [
+      "A varicocele is a swelling of veins around the testis. It may cause a dragging ache or be found during fertility evaluation.",
+      "Many varicoceles need no operation. Surgery is discussed for pain, testicular size difference, or selected fertility concerns.",
+      "Laparoscopy is one surgical route. Recovery and recurrence risk are explained before consent.",
+    ],
+    whoItHelps: [
+      "A dragging scrotal ache",
+      "Visible or palpable varicose veins in the scrotum",
+      "Varicocele found during fertility work-up",
+      "Symptoms not settling with support and observation",
+    ],
+    procedure: standardPlan("a varicocele"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Does every varicocele need surgery?",
+        answer:
+          "No. Observation is common when there is no pain, size change, or fertility indication.",
+      },
+      {
+        question: "Will surgery guarantee fertility improvement?",
+        answer:
+          "No. Fertility depends on several factors. Surgery is one part of care when indicated.",
+      },
+    ],
+  },
+  "laparoscopic-intestinal-surgery": {
+    tagline: "Keyhole surgery for selected intestinal conditions.",
+    description:
+      "Laparoscopic intestinal surgery may be used for selected bowel problems after imaging and diagnosis. Emergency obstruction or perforation needs urgent care.",
+    highlights: [
+      "Diagnosis confirmed before planned surgery",
+      "Laparoscopy used when bowel findings allow",
+      "Open conversion explained if needed for safety",
+    ],
+    overview: [
+      "Intestinal surgery covers selected bowel conditions that have not settled with medical care.",
+      "Planned laparoscopy depends on the disease, previous surgery, and imaging.",
+      "Vomiting, a swollen abdomen, or severe constant pain needs emergency assessment rather than a routine visit.",
+    ],
+    whoItHelps: [
+      "A bowel condition advised for surgery",
+      "Need for keyhole assessment or resection when suitable",
+      "Symptoms reviewed with scans",
+      "Patients counselled about open surgery if required",
+    ],
+    procedure: standardPlan("an intestinal surgical condition"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Can all bowel operations be done laparoscopically?",
+        answer:
+          "No. Emergency findings, dense adhesions, or cancer-related decisions may need open surgery.",
+      },
+      {
+        question: "When is bowel pain an emergency?",
+        answer:
+          "Seek urgent care for persistent vomiting, a rigid abdomen, fever, or pain that is rapidly worsening.",
+      },
+    ],
+  },
+  "laparoscopic-hydatid-cyst-surgery": {
+    tagline: "Surgical planning for selected hydatid cysts.",
+    description:
+      "Hydatid cyst surgery needs careful planning to reduce spill risk. Laparoscopy is used only in selected cases after imaging and medical preparation.",
+    highlights: [
+      "Imaging reviewed before any procedure",
+      "Medicines may be used around surgery",
+      "Technique chosen to limit cyst spill",
+    ],
+    overview: [
+      "A hydatid cyst is caused by a parasitic infection, often in the liver. Many patients have few symptoms until the cyst enlarges.",
+      "Surgery is considered for selected symptomatic or complicated cysts. Not every cyst is operated immediately.",
+      "Laparoscopy is possible in selected anatomy. Open surgery remains appropriate when safer.",
+    ],
+    whoItHelps: [
+      "A hydatid cyst confirmed on imaging",
+      "Pain or pressure from a liver cyst",
+      "Need for surgical review after medical advice",
+      "Complicated cysts needing hospital care",
+    ],
+    procedure: standardPlan("a hydatid cyst"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Is every hydatid cyst treated with laparoscopy?",
+        answer:
+          "No. Site, size, and complication risk decide the approach.",
+      },
+      {
+        question: "Are medicines needed?",
+        answer:
+          "Anti-parasitic medicines are often used around treatment. The exact course is decided by the treating team.",
+      },
+    ],
+  },
+  "laparoscopic-liver-abscess-drainage": {
+    tagline: "Drainage of selected liver abscesses, including a laparoscopic route when needed.",
+    description:
+      "Liver abscess treatment usually starts with antibiotics and image-guided drainage. Laparoscopic drainage is considered when simpler drainage is not suitable.",
+    highlights: [
+      "Fever and imaging reviewed promptly",
+      "Antibiotics started as advised",
+      "Drainage method chosen by abscess type and response",
+    ],
+    overview: [
+      "A liver abscess can cause fever, right-upper abdominal pain, and feeling unwell. Blood tests and ultrasound or CT help confirm it.",
+      "Many abscesses drain with a needle or catheter under imaging. Surgery is reserved for selected cases.",
+      "High fever, jaundice, or collapse needs hospital care.",
+    ],
+    whoItHelps: [
+      "Fever with right-upper abdominal pain",
+      "A liver abscess seen on scan",
+      "Incomplete response to initial drainage",
+      "Need for surgical drainage review",
+    ],
+    procedure: standardPlan("a liver abscess"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Does every liver abscess need laparoscopy?",
+        answer:
+          "No. Antibiotics and image-guided drainage treat many cases. Surgery is for selected situations.",
+      },
+      {
+        question: "How long do antibiotics continue?",
+        answer:
+          "The course depends on the organism, size, and clinical response. Stopping early can allow relapse.",
+      },
+    ],
+  },
   "ingrown-toenail-treatment": {
     tagline: "Care for a toenail growing into the surrounding skin.",
     description:
@@ -1120,213 +1124,213 @@ const treatmentCopy: Record<string, TreatmentCopy> = {
       },
     ],
   },
-  // "breast-lump-evaluation-surgery": {
-  //   tagline: "Careful assessment of a breast lump before any surgery.",
-  //   description:
-  //     "A breast lump needs clinical examination and, when indicated, imaging or biopsy. Surgery is planned only after the nature of the lump is clearer.",
-  //   highlights: [
-  //     "Examination and indicated tests first",
-  //     "No assumption that every lump is harmless",
-  //     "Surgery discussed after results",
-  //   ],
-  //   overview: [
-  //     "Breast lumps have many causes, including cysts and benign tumours. Some need urgent specialist assessment.",
-  //     "Age, family history, skin change, and nipple discharge are reviewed.",
-  //     "If excision is advised, the plan and pathology are explained beforehand.",
-  //   ],
-  //   whoItHelps: [
-  //     "A newly noticed breast lump",
-  //     "A lump that is changing",
-  //     "Nipple discharge or skin change with a lump",
-  //     "Need for surgical biopsy or excision",
-  //   ],
-  //   procedure: standardPlan("a breast lump"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Does every breast lump need surgery?",
-  //       answer:
-  //         "No. Some lumps are observed after imaging. Biopsy or excision is advised when results or clinical findings require it.",
-  //     },
-  //     {
-  //       question: "Should a new lump be checked promptly?",
-  //       answer:
-  //         "Yes. Early assessment is safer than waiting, even if many lumps are benign.",
-  //     },
-  //   ],
-  // },
-  // "gynecomastia-treatment": {
-  //   tagline: "Evaluation of male breast enlargement.",
-  //   description:
-  //     "Gynecomastia is enlargement of male breast tissue. Assessment looks for medicines, hormone causes, and whether surgery is appropriate.",
-  //   highlights: [
-  //     "Cause reviewed before surgery",
-  //     "Observation when enlargement is mild",
-  //     "Surgery discussed for persistent tissue",
-  //   ],
-  //   overview: [
-  //     "Gynecomastia can occur in adolescence or later life. Tenderness and a firm disc under the nipple are common.",
-  //     "Medicines, weight change, and medical conditions are considered.",
-  //     "Surgery may be discussed if tissue persists and causes distress, after other causes are reviewed.",
-  //   ],
-  //   whoItHelps: [
-  //     "Enlarged male breast tissue",
-  //     "Nipple tenderness",
-  //     "Persistent enlargement after observation",
-  //     "Need to exclude another breast lump",
-  //   ],
-  //   procedure: standardPlan("gynecomastia"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Does teenage gynecomastia always need surgery?",
-  //       answer:
-  //         "No. Many cases settle with time. Surgery is considered if it persists and the patient wants treatment.",
-  //     },
-  //     {
-  //       question: "Can medicines cause it?",
-  //       answer:
-  //         "Yes. A medicine review is part of assessment before any operation.",
-  //     },
-  //   ],
-  // },
-  // "varicocele-treatment": {
-  //   tagline: "Assessment and treatment options for varicocele.",
-  //   description:
-  //     "Varicocele treatment includes observation, support, and surgery in selected patients with pain, testicular change, or fertility concerns.",
-  //   highlights: [
-  //     "Examination of the scrotum",
-  //     "Ultrasound when indicated",
-  //     "Surgery only if criteria are met",
-  //   ],
-  //   overview: [
-  //     "Varicocele feels like a bag of worms in the scrotum and may ache after standing.",
-  //     "Many men need no treatment. Fertility decisions are made with the wider clinical picture.",
-  //     "Open or laparoscopic repair may be offered when surgery is indicated.",
-  //   ],
-  //   whoItHelps: [
-  //     "Scrotal ache or heaviness",
-  //     "A palpable varicocele",
-  //     "Fertility evaluation with varicocele",
-  //     "A difference in testicular size in adolescents, when relevant",
-  //   ],
-  //   procedure: standardPlan("varicocele"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Is surgery required for painless varicocele?",
-  //       answer:
-  //         "Often no. Observation is reasonable unless other indications are present.",
-  //     },
-  //     {
-  //       question: "Can varicocele return after surgery?",
-  //       answer:
-  //         "Recurrence is possible. Follow-up reviews symptoms and examination.",
-  //     },
-  //   ],
-  // },
-  // "cellulitis-treatment": {
-  //   tagline: "Medical and surgical review of spreading skin infection.",
-  //   description:
-  //     "Cellulitis is a spreading skin and soft-tissue infection. Most cases need antibiotics; abscess or necrotising infection needs urgent surgical review.",
-  //   highlights: [
-  //     "Redness, fever, and spread assessed",
-  //     "Antibiotics when infection is confirmed",
-  //     "Urgent care if the infection is rapidly worsening",
-  //   ],
-  //   overview: [
-  //     "Cellulitis causes warm, red, tender skin, sometimes with fever. A cut, ulcer, or athlete’s foot can be the entry point.",
-  //     "Marked borders may be drawn to watch spread. Diabetes and poor circulation increase risk.",
-  //     "Severe pain, blistering, or rapidly advancing infection needs emergency hospital care.",
-  //   ],
-  //   whoItHelps: [
-  //     "Spreading redness and warmth of the skin",
-  //     "Fever with a skin infection",
-  //     "Cellulitis around a wound or ulcer",
-  //     "Infection not settling with initial treatment",
-  //   ],
-  //   procedure: standardPlan("cellulitis"),
-  //   recovery: [
-  //     {
-  //       title: "Antibiotic course",
-  //       detail:
-  //         "Complete the prescribed course even if redness starts to fade.",
-  //     },
-  //     {
-  //       title: "Limb elevation",
-  //       detail:
-  //         "Rest and elevation help swelling while infection settles.",
-  //     },
-  //     {
-  //       title: "Urgent review",
-  //       detail:
-  //         "Return promptly if redness spreads, fever rises, or pain becomes severe.",
-  //     },
-  //   ],
-  //   faqs: [
-  //     {
-  //       question: "Does cellulitis always need surgery?",
-  //       answer:
-  //         "No. Many cases settle with antibiotics. Surgery is needed for abscess or deeper infection.",
-  //     },
-  //     {
-  //       question: "When is it an emergency?",
-  //       answer:
-  //         "Seek urgent care for rapid spread, severe pain, blistering, confusion, or fever with feeling very unwell.",
-  //     },
-  //   ],
-  // },
-  // "skin-grafting": {
-  //   tagline: "Skin grafting to cover selected wounds that cannot close on their own.",
-  //   description:
-  //     "Skin grafting places a thin layer of skin onto a prepared wound. It is used for selected burns, trauma, or surgical defects after the wound bed is ready.",
-  //   highlights: [
-  //     "Wound bed prepared before grafting",
-  //     "Donor site care explained",
-  //     "Dressings and immobilisation as advised",
-  //   ],
-  //   overview: [
-  //     "A graft may be considered when a wound is too large to close directly or to heal quickly by dressings alone.",
-  //     "Infection must be controlled first. Diabetes and blood flow affect graft take.",
-  //     "The grafted area and donor site both need dressing care.",
-  //   ],
-  //   whoItHelps: [
-  //     "A wound that needs coverage",
-  //     "Selected burns or traumatic skin loss",
-  //     "A surgical defect not suitable for simple closure",
-  //     "Wounds reviewed after debridement",
-  //   ],
-  //   procedure: standardPlan("a wound that may need grafting"),
-  //   recovery: [
-  //     {
-  //       title: "Graft protection",
-  //       detail:
-  //         "The grafted area is kept still and dressed as advised so the graft can take.",
-  //     },
-  //     {
-  //       title: "Donor site",
-  //       detail:
-  //         "The donor area can sting like a graze and is dressed separately.",
-  //     },
-  //     {
-  //       title: "Review",
-  //       detail:
-  //         "Dressing changes check whether the graft has taken and watch for infection.",
-  //     },
-  //   ],
-  //   faqs: [
-  //     {
-  //       question: "Is grafting needed for every wound?",
-  //       answer:
-  //         "No. Many wounds heal with dressings and time. Grafting is for selected defects.",
-  //     },
-  //     {
-  //       question: "Will the grafted skin look the same as surrounding skin?",
-  //       answer:
-  //         "Colour and texture can differ. Function and wound closure are the first goals.",
-  //     },
-  //   ],
-  // },
+  "breast-lump-evaluation-surgery": {
+    tagline: "Careful assessment of a breast lump before any surgery.",
+    description:
+      "A breast lump needs clinical examination and, when indicated, imaging or biopsy. Surgery is planned only after the nature of the lump is clearer.",
+    highlights: [
+      "Examination and indicated tests first",
+      "No assumption that every lump is harmless",
+      "Surgery discussed after results",
+    ],
+    overview: [
+      "Breast lumps have many causes, including cysts and benign tumours. Some need urgent specialist assessment.",
+      "Age, family history, skin change, and nipple discharge are reviewed.",
+      "If excision is advised, the plan and pathology are explained beforehand.",
+    ],
+    whoItHelps: [
+      "A newly noticed breast lump",
+      "A lump that is changing",
+      "Nipple discharge or skin change with a lump",
+      "Need for surgical biopsy or excision",
+    ],
+    procedure: standardPlan("a breast lump"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Does every breast lump need surgery?",
+        answer:
+          "No. Some lumps are observed after imaging. Biopsy or excision is advised when results or clinical findings require it.",
+      },
+      {
+        question: "Should a new lump be checked promptly?",
+        answer:
+          "Yes. Early assessment is safer than waiting, even if many lumps are benign.",
+      },
+    ],
+  },
+  "gynecomastia-treatment": {
+    tagline: "Evaluation of male breast enlargement.",
+    description:
+      "Gynecomastia is enlargement of male breast tissue. Assessment looks for medicines, hormone causes, and whether surgery is appropriate.",
+    highlights: [
+      "Cause reviewed before surgery",
+      "Observation when enlargement is mild",
+      "Surgery discussed for persistent tissue",
+    ],
+    overview: [
+      "Gynecomastia can occur in adolescence or later life. Tenderness and a firm disc under the nipple are common.",
+      "Medicines, weight change, and medical conditions are considered.",
+      "Surgery may be discussed if tissue persists and causes distress, after other causes are reviewed.",
+    ],
+    whoItHelps: [
+      "Enlarged male breast tissue",
+      "Nipple tenderness",
+      "Persistent enlargement after observation",
+      "Need to exclude another breast lump",
+    ],
+    procedure: standardPlan("gynecomastia"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Does teenage gynecomastia always need surgery?",
+        answer:
+          "No. Many cases settle with time. Surgery is considered if it persists and the patient wants treatment.",
+      },
+      {
+        question: "Can medicines cause it?",
+        answer:
+          "Yes. A medicine review is part of assessment before any operation.",
+      },
+    ],
+  },
+  "varicocele-treatment": {
+    tagline: "Assessment and treatment options for varicocele.",
+    description:
+      "Varicocele treatment includes observation, support, and surgery in selected patients with pain, testicular change, or fertility concerns.",
+    highlights: [
+      "Examination of the scrotum",
+      "Ultrasound when indicated",
+      "Surgery only if criteria are met",
+    ],
+    overview: [
+      "Varicocele feels like a bag of worms in the scrotum and may ache after standing.",
+      "Many men need no treatment. Fertility decisions are made with the wider clinical picture.",
+      "Open or laparoscopic repair may be offered when surgery is indicated.",
+    ],
+    whoItHelps: [
+      "Scrotal ache or heaviness",
+      "A palpable varicocele",
+      "Fertility evaluation with varicocele",
+      "A difference in testicular size in adolescents, when relevant",
+    ],
+    procedure: standardPlan("varicocele"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Is surgery required for painless varicocele?",
+        answer:
+          "Often no. Observation is reasonable unless other indications are present.",
+      },
+      {
+        question: "Can varicocele return after surgery?",
+        answer:
+          "Recurrence is possible. Follow-up reviews symptoms and examination.",
+      },
+    ],
+  },
+  "cellulitis-treatment": {
+    tagline: "Medical and surgical review of spreading skin infection.",
+    description:
+      "Cellulitis is a spreading skin and soft-tissue infection. Most cases need antibiotics; abscess or necrotising infection needs urgent surgical review.",
+    highlights: [
+      "Redness, fever, and spread assessed",
+      "Antibiotics when infection is confirmed",
+      "Urgent care if the infection is rapidly worsening",
+    ],
+    overview: [
+      "Cellulitis causes warm, red, tender skin, sometimes with fever. A cut, ulcer, or athlete’s foot can be the entry point.",
+      "Marked borders may be drawn to watch spread. Diabetes and poor circulation increase risk.",
+      "Severe pain, blistering, or rapidly advancing infection needs emergency hospital care.",
+    ],
+    whoItHelps: [
+      "Spreading redness and warmth of the skin",
+      "Fever with a skin infection",
+      "Cellulitis around a wound or ulcer",
+      "Infection not settling with initial treatment",
+    ],
+    procedure: standardPlan("cellulitis"),
+    recovery: [
+      {
+        title: "Antibiotic course",
+        detail:
+          "Complete the prescribed course even if redness starts to fade.",
+      },
+      {
+        title: "Limb elevation",
+        detail:
+          "Rest and elevation help swelling while infection settles.",
+      },
+      {
+        title: "Urgent review",
+        detail:
+          "Return promptly if redness spreads, fever rises, or pain becomes severe.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Does cellulitis always need surgery?",
+        answer:
+          "No. Many cases settle with antibiotics. Surgery is needed for abscess or deeper infection.",
+      },
+      {
+        question: "When is it an emergency?",
+        answer:
+          "Seek urgent care for rapid spread, severe pain, blistering, confusion, or fever with feeling very unwell.",
+      },
+    ],
+  },
+  "skin-grafting": {
+    tagline: "Skin grafting to cover selected wounds that cannot close on their own.",
+    description:
+      "Skin grafting places a thin layer of skin onto a prepared wound. It is used for selected burns, trauma, or surgical defects after the wound bed is ready.",
+    highlights: [
+      "Wound bed prepared before grafting",
+      "Donor site care explained",
+      "Dressings and immobilisation as advised",
+    ],
+    overview: [
+      "A graft may be considered when a wound is too large to close directly or to heal quickly by dressings alone.",
+      "Infection must be controlled first. Diabetes and blood flow affect graft take.",
+      "The grafted area and donor site both need dressing care.",
+    ],
+    whoItHelps: [
+      "A wound that needs coverage",
+      "Selected burns or traumatic skin loss",
+      "A surgical defect not suitable for simple closure",
+      "Wounds reviewed after debridement",
+    ],
+    procedure: standardPlan("a wound that may need grafting"),
+    recovery: [
+      {
+        title: "Graft protection",
+        detail:
+          "The grafted area is kept still and dressed as advised so the graft can take.",
+      },
+      {
+        title: "Donor site",
+        detail:
+          "The donor area can sting like a graze and is dressed separately.",
+      },
+      {
+        title: "Review",
+        detail:
+          "Dressing changes check whether the graft has taken and watch for infection.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is grafting needed for every wound?",
+        answer:
+          "No. Many wounds heal with dressings and time. Grafting is for selected defects.",
+      },
+      {
+        question: "Will the grafted skin look the same as surrounding skin?",
+        answer:
+          "Colour and texture can differ. Function and wound closure are the first goals.",
+      },
+    ],
+  },
   "surgical-debridement": {
     tagline: "Removal of dead or infected tissue to help a wound heal.",
     description:
@@ -1362,41 +1366,41 @@ const treatmentCopy: Record<string, TreatmentCopy> = {
       },
     ],
   },
-  // "lymph-node-biopsy": {
-  //   tagline: "Sampling of an enlarged lymph node when diagnosis is needed.",
-  //   description:
-  //     "Lymph node biopsy removes part or all of a node for laboratory testing. It is advised when examination and scans cannot give a clear answer.",
-  //   highlights: [
-  //     "Node examined and imaged when needed",
-  //     "Biopsy type chosen for the clinical question",
-  //     "Results explained at follow-up",
-  //   ],
-  //   overview: [
-  //     "Lymph nodes enlarge with infection and, less often, with other diseases. Most settle.",
-  //     "A node that persists, grows, or feels hard may need biopsy.",
-  //     "The procedure is usually minor, but the result guides any further treatment.",
-  //   ],
-  //   whoItHelps: [
-  //     "A lymph node that remains enlarged",
-  //     "A hard or growing node",
-  //     "Need for tissue diagnosis",
-  //     "Nodes reviewed after scans",
-  //   ],
-  //   procedure: standardPlan("an enlarged lymph node"),
-  //   recovery: standardRecovery(),
-  //   faqs: [
-  //     {
-  //       question: "Does every enlarged node need biopsy?",
-  //       answer:
-  //         "No. Many reactive nodes are observed. Biopsy is for persistent or concerning nodes.",
-  //     },
-  //     {
-  //       question: "When are results available?",
-  //       answer:
-  //         "Timing depends on the laboratory. The review appointment is set to discuss the report.",
-  //     },
-  //   ],
-  // },
+  "lymph-node-biopsy": {
+    tagline: "Sampling of an enlarged lymph node when diagnosis is needed.",
+    description:
+      "Lymph node biopsy removes part or all of a node for laboratory testing. It is advised when examination and scans cannot give a clear answer.",
+    highlights: [
+      "Node examined and imaged when needed",
+      "Biopsy type chosen for the clinical question",
+      "Results explained at follow-up",
+    ],
+    overview: [
+      "Lymph nodes enlarge with infection and, less often, with other diseases. Most settle.",
+      "A node that persists, grows, or feels hard may need biopsy.",
+      "The procedure is usually minor, but the result guides any further treatment.",
+    ],
+    whoItHelps: [
+      "A lymph node that remains enlarged",
+      "A hard or growing node",
+      "Need for tissue diagnosis",
+      "Nodes reviewed after scans",
+    ],
+    procedure: standardPlan("an enlarged lymph node"),
+    recovery: standardRecovery(),
+    faqs: [
+      {
+        question: "Does every enlarged node need biopsy?",
+        answer:
+          "No. Many reactive nodes are observed. Biopsy is for persistent or concerning nodes.",
+      },
+      {
+        question: "When are results available?",
+        answer:
+          "Timing depends on the laboratory. The review appointment is set to discuss the report.",
+      },
+    ],
+  },
   "wound-care": {
     tagline: "Comprehensive care for chronic, infected, and slow-healing wounds.",
     description:

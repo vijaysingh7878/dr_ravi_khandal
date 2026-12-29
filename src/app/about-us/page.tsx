@@ -48,7 +48,10 @@ export default function AboutUsPage() {
                   Clinic
                 </p>
                 <p className="text-lg font-extrabold mt-2">{siteConfig.doctorName}</p>
-                <p className="text-sm text-slate-300 mt-1">{siteConfig.specialty}</p>
+                <p className="text-sm text-slate-300 mt-1">
+                    <a href={"https://share.google/PM3LDfMY2Z1sBTJiz"} target="_blank" rel="noopener noreferrer" className="text-blue-300 hover:underline">{siteConfig.specialty}</a>
+                 
+                </p>
                 <div className="mt-4 flex items-start gap-2 text-sm text-slate-200">
                   <MapPin className="w-4 h-4 text-[#1F9D4A] shrink-0 mt-0.5" />
                   <span>{siteConfig.contact.address}</span>
