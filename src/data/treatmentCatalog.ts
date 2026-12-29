@@ -140,7 +140,7 @@ export const treatmentCategories: TreatmentCategory[] = [
         imagePath: "/images/Laparoscopic-UterusOvarian-Surgery.png",
       },
       { slug: "laparoscopic-varicocele-surgery", title: "Laparoscopic Varicocele Surgery", imagePath: "/images/Laparoscopic-Varicocele-Surgery.png" },
-      { slug: "laparoscopic-intestinal-surgery", title: "Laparoscopic Intestinal Surgery", imagePath: "/images/Laparoscopic-Intestinal-Surgery.png" },
+      { slug: "laparoscopic-intestinal-surgery", title: "Laparoscopic Intestinal Surgery", imagePath: "/images/Laparoscopic-intestinal-Surgery.png" },
       {
         slug: "laparoscopic-hydatid-cyst-surgery",
         title: "Laparoscopic Hydatid Cyst Surgery",
@@ -167,7 +167,7 @@ export const treatmentCategories: TreatmentCategory[] = [
       {
         slug: "breast-lump-evaluation-surgery",
         title: "Breast Lump Evaluation & Surgery",
-        imagePath: "/images/Breast-Lump.png",
+        imagePath: "/images/Breast-lump.png",
       },
       { slug: "gynecomastia-treatment", title: "Gynecomastia Treatment", imagePath: "/images/Gynacomastia.png" },
       { slug: "varicocele-treatment", title: "Varicocele Treatment", imagePath: "/images/Varicocele.png" },
