@@ -5,7 +5,7 @@ export default function WhatsAppButton() {
   const digitsOnly = siteConfig.contact.phone.replace(/\D/g, "");
   const telHref = `tel:${siteConfig.contact.phone.replace(/[^+\d]/g, "")}`;
   const message = encodeURIComponent(
-    `Hi ${siteConfig.doctorName}! I would like to book an appointment / know more about laser & endoscopic surgery.`
+    `Hi ${siteConfig.doctorName}! I would like to book an appointment.`
   );
   const whatsappUrl = `https://wa.me/${digitsOnly}?text=${message}`;
 
