@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteContent";
 
 const tabs = [
-  { href: "/", label: "Home", icon: "/images/tab-home.png" },
+  { href: "/", label: "Home", icon: "/images/home-tab-bar1.png" },
   { href: "/about-us", label: "Doctor", icon: "/images/tab-doctor-v2.png" },
   { href: "/services", label: "Treatments", icon: "/images/tab-treatments.png" },
   { href: "/blog", label: "Blogs", icon: "/images/tab-blogs.png" },

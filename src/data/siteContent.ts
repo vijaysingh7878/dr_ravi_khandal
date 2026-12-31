@@ -796,41 +796,168 @@ export const aboutContent = {
   ],
 };
 
+
 export const aboutPageContent = {
-  eyebrow: "About Doctor",
-  headline: "Dr. Ravi Khandal — Laser & Endoscopic Surgery in Jaipur",
+  eyebrow: "About the Doctor",
+  headline: "Dr. Ravi Khandal – Consultant & Minimal Access Surgeon",
   intro:
-    "A surgical practice built around careful examination, minimally invasive options when suitable, and time to explain the plan before any procedure.",
+    "MBBS, MS (Surgery), MMAS, FALS, EFIAGE, FISCP. Specialist interests in Minimal Access, Laser, Laparoscopic and Gastrointestinal Surgery.",
+
   paragraphs: [
-    "Patients usually visit with piles, fissure, fistula, hernia, gallstones, or abdominal pain. The first step is always to understand symptoms, examine, and confirm the diagnosis rather than rushing to a procedure.",
-    "When surgery is advised, laser, laparoscopic, or endoscopic techniques are considered if they are appropriate for that condition. Open surgery remains the safer choice in selected situations, and that is explained honestly.",
-    "Care is provided at Hanuman Plaza, Shri Ganpati Hospital, Jhotwara, Jaipur. Appointments can be requested by phone, WhatsApp, email, or the booking form on this website.",
+    "Dr. Ravi Khandal is a Minimal Access Surgeon with professional experience in advanced laparoscopic procedures, laser surgery and gastrointestinal surgical care.",
+
+    "He has served at reputed medical institutions in Jaipur, including SMS Hospital and Santokba Durlabhji Memorial Hospital, gaining valuable experience in the evaluation and surgical management of a broad range of conditions.",
+
+    "His clinical practice encompasses minimally invasive and conventional surgical procedures, with special clinical interests in laparoscopic surgery, gastrointestinal surgery, laser proctology and the management of common and complex surgical conditions.",
+
+    "Dr. Khandal believes in combining sound surgical judgment, evidence-based medical practices and modern surgical techniques to provide appropriate, safe and patient-centred care.",
+
+    "His approach emphasizes accurate diagnosis, individualized treatment planning, clear communication and comprehensive postoperative guidance."
   ],
-  allyTitle: "Areas of Surgical Focus",
-  allyTags: [
-    "Laser Piles Surgery",
-    "Fissure & Fistula Care",
-    "Pilonidal Sinus",
-    "Laparoscopic Hernia Repair",
-    "Laparoscopic Gallbladder Surgery",
-    "Appendix Surgery",
-    "Colonoscopy",
+
+  qualifications: [
+    {
+      degree: "MBBS",
+      institution: "Dr. S. N. Medical College, Jodhpur"
+    },
+    {
+      degree: "MS (General Surgery)",
+      institution: "SMS Medical College, Jaipur"
+    },
+    {
+      degree: "MMAS",
+      institution: "Master of Minimal Access Surgery, SMS Jaipur"
+    },
+    {
+      degree: "FALS",
+      institution: "Fellowship in Advanced Laparoscopic Surgery"
+    },
+    {
+      degree: "EFIAGE",
+      institution: "Fellowship credential in Endoscopy and Gastroenterology, Mumbai"
+    },
+    {
+      degree: "FISCP",
+      institution: "Fellowship credential in Surgical Coloproctology"
+    }
   ],
+
+  experience: [
+    {
+      hospital: "SMS Hospital, Jaipur",
+      position: "Former Faculty and Senior Residency experience in General Surgery"
+    },
+    {
+      hospital: "Santokba Durlabhji Memorial Hospital, Jaipur",
+      position: "Former A. Consultant"
+    },
+    {
+      hospital: "ESIC Hospital, Udaipur",
+      position: "Former Consultant, Minimal Access Surgery"
+    },
+    {
+      hospital: "Private Hospital Practice",
+      position: "General Surgical, Laparoscopic and Laser Surgical Services"
+    }
+  ],
+
+  expertise: [
+    {
+      title: "Advanced Laparoscopic & Minimal Access Surgery",
+      points: [
+        "Laparoscopic gallbladder stone surgery",
+        "Laparoscopic hernia surgery, including TAPP procedures",
+        "Laparoscopic appendicectomy",
+        "Selected gastrointestinal and abdominal surgeries",
+        "Abdominal wall hernia management"
+      ]
+    },
+    {
+      title: "Laser Proctology & Colorectal Surgery",
+      points: [
+        "Laser treatment of piles (haemorrhoids)",
+        "Anal fissure treatment",
+        "Fistula-in-ano surgery",
+        "Pilonidal sinus treatment",
+        "Complex and recurrent anorectal conditions",
+        "Selected reconstructive anorectal procedures"
+      ]
+    },
+    {
+      title: "Gastrointestinal Surgery",
+      points: [
+        "Acute abdominal conditions",
+        "Appendicitis",
+        "Gallbladder diseases",
+        "Gastrointestinal perforations",
+        "Selected intestinal and abdominal surgical conditions"
+      ]
+    },
+    {
+      title: "General & Abdominal Wall Surgery",
+      points: [
+        "Inguinal, umbilical and incisional hernia surgery",
+        "Ventral hernia repair",
+        "Abdominal wall reconstruction procedures",
+        "Soft tissue and general surgical conditions",
+        "Emergency general surgical conditions"
+      ]
+    }
+  ],
+
+  carePrinciples: [
+    {
+      title: "Accurate Diagnosis",
+      description: "Careful clinical assessment and appropriate investigations."
+    },
+    {
+      title: "Individualized Treatment",
+      description: "Selecting treatment according to the patient's condition and clinical requirements."
+    },
+    {
+      title: "Modern Surgical Techniques",
+      description: "Considering laparoscopic, laser and minimally invasive approaches whenever clinically suitable."
+    },
+    {
+      title: "Patient Communication",
+      description: "Explaining the diagnosis, available treatment options, benefits and potential risks."
+    },
+    {
+      title: "Comprehensive Care",
+      description: "Emphasizing postoperative recovery, follow-up and long-term well-being."
+    }
+  ],
+
   mission: {
-    title: "Clinical Approach",
-    body: "Listen first, examine carefully, and recommend only the treatment that fits the diagnosis. Patients should leave the consultation knowing what was found, what the options are, and what recovery involves.",
+    title: "Clinical Philosophy",
+    body: "Every patient deserves an accurate diagnosis, an honest explanation and an appropriate treatment plan. Modern surgery is not simply about performing an operation; it is about selecting the right procedure for the right patient."
   },
+
   vision: {
-    title: "Patient Experience",
-    body: "Surgical care should feel organised and respectful. From the first call to follow-up, the aim is clear instructions, sterile hospital protocols, and accessible contact if recovery is not going as expected.",
+    title: "Professional Commitment",
+    body: "With a foundation in Minimal Access, Laparoscopic and Laser Surgery, Dr. Ravi Khandal remains committed to delivering ethical, evidence-based and patient-centred surgical care while maintaining high standards of clinical judgment, patient safety and professional integrity."
   },
+
+  allyTitle: "Areas of Surgical Expertise",
+
+  allyTags: [
+    "Minimal Access Surgery",
+    "Advanced Laparoscopic Surgery",
+    "Laser Proctology",
+    "Colorectal Surgery",
+    "Gastrointestinal Surgery",
+    "Hernia Surgery",
+    "Gallbladder Surgery",
+    "Appendix Surgery"
+  ],
+
   cta: {
-    eyebrow: "Need a surgical consultation?",
-    title: "Book an appointment with Dr. Ravi Khandal.",
-    subtitle:
-      "Call the clinic or send an appointment request. Bring previous reports, ultrasound films, and a list of current medicines.",
-  },
+    eyebrow: "Consultant Surgeon | Jaipur",
+    title: "Consult Dr. Ravi Khandal",
+    subtitle: "For surgical consultation and treatment guidance, contact the clinic or request an appointment."
+  }
 };
+
 
 export const servicesContent = {
   eyebrow: "Treatments",
